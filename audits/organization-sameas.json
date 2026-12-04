@@ -1,0 +1,51 @@
+{
+  "skill": "organization-sameas",
+  "auditedAt": "2026-12-04",
+  "auditor": "ak:skill-creator audit",
+  "skillMdSha256": "aec5379491c68b228be876433cd84dfff66d82ce3cb20d9d8caabdd9a672fb79",
+  "result": "pass",
+  "checks": [
+    {
+      "id": "structure",
+      "name": "Structure and frontmatter",
+      "result": "pass",
+      "detail": "quick_validate.py: valid name, description and layout. skill_standard_report.py: 0 errors, 0 warnings. package_skill.py: ZIP of SKILL.md, README.md and one reference; the extracted copy validates. No symlinks."
+    },
+    {
+      "id": "prompt-lint",
+      "name": "Prompt lint and routing",
+      "result": "pass",
+      "detail": "lint_cruft.py --routing: 0 high, 0 medium, 0 low findings across 3 files."
+    },
+    {
+      "id": "executable-code",
+      "name": "Executable code",
+      "result": "pass",
+      "detail": "No scripts, binaries or install hooks. Commands are a read-only curl of the user's site; code changes follow the project's own tests and release flow."
+    },
+    {
+      "id": "secrets",
+      "name": "Secrets and private data",
+      "result": "pass",
+      "detail": "No tokens, keys, emails, account IDs or private paths. Names the author's product (meettako), a source file path in it and a dated snapshot of which platforms its public sameAs lists or is waiting on."
+    },
+    {
+      "id": "network",
+      "name": "Network and data exfiltration",
+      "result": "pass",
+      "detail": "Sends no data anywhere. Opens candidate pages and the public Schema Markup Validator for the user's live URL."
+    },
+    {
+      "id": "instruction-safety",
+      "name": "Instruction safety",
+      "result": "pass",
+      "detail": "No instruction overrides or hidden characters. Production deploys need the user's go-ahead, merges wait for green CI, and mock screenshots are forbidden."
+    },
+    {
+      "id": "dependencies",
+      "name": "Dependencies",
+      "result": "pass",
+      "detail": "None required. Mentions the author's deploy helpers (/ak-deploy, Dokploy) as the meettako example and adjacent skills for out-of-scope work."
+    }
+  ]
+}

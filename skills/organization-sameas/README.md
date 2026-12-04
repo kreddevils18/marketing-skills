@@ -1,0 +1,44 @@
+# organization-sameas
+
+Keeps a site's schema.org `sameAs` limited to profiles that belong to the same entity: a yes or no for each candidate page with the reason, the change shipped through your release flow, and proof that it is live.
+
+## Install
+
+```sh
+npx skills add https://github.com/kreddevils18/skills --skill organization-sameas
+```
+
+Or paste this prompt into any agent. It loads the skill for the task without installing it:
+
+```text
+Run `npx skills use "https://github.com/kreddevils18/skills" --skill "organization-sameas"` and follow the generated skill instructions now. Read its complete output, redirecting it to a temporary file first if necessary. Resolve relative paths from the supporting-files directory it provides.
+```
+
+Manual install for Claude Code:
+
+```sh
+git clone https://github.com/kreddevils18/skills
+cp -R skills/skills/organization-sameas ~/.claude/skills/
+```
+
+## Use
+
+The skill loads when you ask which pages belong in `sameAs`, to add profiles or listings to it, or to show that it is live. You can also call it by name: `/organization-sameas` in Claude Code, `$organization-sameas` in Codex.
+
+| You say | What the agent does |
+| --- | --- |
+| "Should any of these pages go into sameAs?" | Identifies which entity each page is about, opens each URL and gives a verdict with one line of reason |
+| "Add G2 and Capterra to sameAs and release" | Edits the single source list, runs the JSON-LD test, follows your release flow and counts the links on production |
+| "Show me that sameAs is live" | Captures a real Schema Markup Validator screenshot of the live URL |
+
+## What it covers
+
+- Single-product brands versus companies with several products.
+- Inclusion and exclusion rules, with candidate pages per platform type.
+- Release and verification steps, written around the author's product (meettako) as the worked example.
+
+Not covered: submitting to directories, a full SEO audit, moving domains.
+
+## Security audit
+
+Passed 7 of 7 checks on 2026-12-04 (`ak:skill-creator` audit): no scripts or secrets. It checks live pages, runs a read-only `curl` of your site and can ship code when you ask; production deploys need your go-ahead. See [`audits/organization-sameas.json`](../../audits/organization-sameas.json).
