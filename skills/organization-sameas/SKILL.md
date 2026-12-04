@@ -2,6 +2,8 @@
 name: organization-sameas
 description: "Decide which official profiles belong in a site's schema.org sameAs, create the missing brand profiles from a defined set with browser or computer use, update the list in code, ship it through the project's release flow and prove it live on production with a real Schema Markup Validator screenshot. Use when asked which pages to add to sameAs, to add new profiles or listings to sameAs, to set up the brand profiles sameAs needs, or to show that sameAs is live. Not for submitting to directories (directory-submissions) or a full SEO audit."
 when_to_use: "The user asks whether a page should go into sameAs, asks to add profiles or listings to Organization or app schema sameAs, asks to create the brand's social profiles for entity identity, or wants proof that sameAs is live."
+metadata:
+  version: 1.1.0
 ---
 
 # Organization sameAs
@@ -28,7 +30,9 @@ Before judging any page, decide which entity each `sameAs` belongs to, because a
 merge tells Google that different things are one.
 
 - **Single-product brand** (company name = product name, e.g. meettako): one
-  `Organization.sameAs` holds the brand socials and the product's listings and review pages.
+  `Organization.sameAs` holds the brand socials and the product's listings and review
+  pages. If the graph already has a separate app or product node, store pages (App
+  Store, Google Play) go in that node's `sameAs` instead.
 - **Company with several products** (one developer publishing several apps):
   `Organization.sameAs` holds only the company's own profiles. Each product's App Store
   page, product socials and listings go in that product's own node (`MobileApplication`
@@ -46,9 +50,13 @@ brand's `Organization.sameAs`.
 ## 2. Build the profile set
 
 Open `references/sameas-profiles.md`, pick the core set for the product type, and write
-or update `sameas-profiles.json` in the project with one entry per profile: live pages
+or update `sameas-profiles.json` in the project with one entry per profile (read its
+`attempts` first, so a rerun skips steps already done). Keep it in the project root next
+to `submission-manifest.json`. Each entry starts from: live pages
 found in code, on the site's footer and by searching the brand handle, and `missing`
-for the rest. Recheck every `pending` and `creating` entry from the last run.
+for the rest. Check handles in the browser while logged out: `curl` gets a login wall
+from Instagram, TikTok, Threads and X, so its answer there proves nothing. Mark a handle
+`unknown` rather than guess, and settle it on the signup page. Recheck every `pending` and `creating` entry from the last run.
 
 Show the user the set as a table (platform, status, URL or next step) before creating
 anything.
@@ -57,28 +65,49 @@ anything.
 
 A `missing` profile in the core set is created in this run, not left as "not yet".
 
-1. **Ask once for the batch.** Creating accounts needs the user's explicit yes: list the
-   platforms, the handle, the login each one uses and the brand kit values (name, bio,
-   link, avatar, public contact email) from the reference, and create only the ones they
-   approve. A declined one becomes
+1. **Prepare facts and images first.** Read the project's `submission-manifest.json`
+   (the `directory-submissions` format), create it if it is missing, and add its
+   `sameas` block (handle, short bios, public contact email, avatar and covers). Make
+   every image the chosen set needs before any signup; the sizes are in the reference.
+2. **Ask once for the batch.** Creating accounts needs the user's explicit yes: list the
+   platforms, the handle, the login each one uses, the bio and the images, and create
+   only the ones they approve. Ask in the same message for the email that plus aliases
+   build on; use it only in the signup forms and never write it into a file. Brand
+   images and a Bluesky domain-handle DNS record are changes to the project: list them
+   in the same approval and ship them through the project's release flow (section 5). A declined one becomes
    `skipped` with their reason.
-2. **Drive the signup.** Web signups run in the user's real browser through Claude in
+3. **Drive the signup.** Web signups run in the user's real browser through Claude in
    Chrome (computer use only reads browser windows); a platform that signs up only in a
    desktop app runs through computer use. Check handle availability on every platform
    before the first signup. Own every profile from the founder's personal login, so the
    next product reuses it: on shared platforms create the brand page under the founder's
    account; on per-brand platforms sign up with a plus alias of the founder's email. The
    personal email is a login only; public contact fields get the brand role address.
-3. **Leave secrets to the user.** The user types every password, verification code,
+4. **Leave secrets to the user.** The user types every password, verification code,
    phone number and CAPTCHA, or approves it in their password manager. Set the status to
    `creating`, tell them what the page is waiting for, and continue when they say it is
    done. Never type a password, and never accept terms or cookie banners beyond the
-   minimum without asking.
-4. **Fill the profile** with the brand kit: display name, bio, website link, avatar,
-   and the platform's business or professional mode when the link needs it.
-5. **Check it from outside**: open the profile URL logged out (or `curl` it) and confirm
+   minimum without asking. Ask for the email or SMS code as soon as it is sent, so the
+   account does not sit unverified.
+5. **Fill the profile** from the manifest: display name, bio, website link, avatar,
+   cover, and the platform's business or professional mode when the link needs it.
+6. **Check it from outside**: open the profile URL logged out (or `curl` it) and confirm
    it is public, under the brand name and shows the site link. Then set it `live`, or
    `pending` with the reason (in review, link unlocks later) and the date to recheck.
+
+Form rules for every signup and profile page:
+
+- Never fill a hidden field (`type="hidden"`, `display:none`, `aria-hidden="true"`,
+  `tabindex="-1"`) or one named or labelled as a trap (`_honeypot`, `bot-field`, "Leave
+  this empty").
+- If a form is embedded (Typeform, Tally, Fillout, an iframe), open its own URL in a new
+  top-level tab so inputs and uploads work.
+- Spend nothing. Paid verification or upgrades (X Premium, Meta Verified, LinkedIn
+  Premium Page) are never needed for `sameAs`: decline them. If a step cannot continue
+  without paying, record `skipped_paid` and move to the next platform; pay only when
+  the user approves that exact purchase.
+- After every step, append a receipt to that profile's `attempts` in
+  `sameas-profiles.json`: time, step, result, URL, images attached and a one-line note.
 
 Listings on review sites and directories are submitted by `directory-submissions`;
 track them here as `pending` until they pass section 4.
@@ -87,7 +116,8 @@ track them here as `pending` until they pass section 4.
 
 A page goes in only when all hold, checked by opening the live URL now:
 
-- it is live (no 404, no "pending review", not behind a login), and stable;
+- it is live (no 404, no "pending review", not behind a login), and stable; use the
+  canonical URL the page resolves to, so a renamed store slug is corrected in code;
 - it is about this entity only, under the same name, and links back to the site;
 - the account behind it belongs to the user (signed up and verified).
 
@@ -136,7 +166,8 @@ an `@id` reference; that is expected, not an error.
 ## Resources
 
 - `references/sameas-profiles.md`: open at section 2. The core profile set per product
-  type, signup URLs, what each platform needs first, how it links back, the brand kit and
-  the `sameas-profiles.json` format.
+  type, signup URLs, who owns each account, how it links back, the `sameas` block for
+  `submission-manifest.json`, image sizes and the `sameas-profiles.json` format with its
+  attempt log.
 - `references/candidate-pages.md`: open when listing which pages a product could add,
   per platform type, with the B2B and B2C candidate sets and the common exclusions.

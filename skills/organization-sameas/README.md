@@ -35,7 +35,8 @@ The skill loads when you ask which pages belong in `sameAs`, to add profiles or 
 ## What it covers
 
 - Single-product brands versus companies with several products, and founder accounts on a `founder` node.
-- A core profile set per product type (consumer app, B2B SaaS, multi-product company) with signup URLs, link-back rules and a brand kit, tracked in `sameas-profiles.json`.
+- A core profile set per product type (consumer app, B2B SaaS, multi-product company) with signup URLs, who owns each account (the founder's personal login, reused by later products) and link-back rules. Product facts come from `directory-submissions`' `submission-manifest.json` plus a `sameas` block; covers and avatar are made before any signup; every step is logged in `sameas-profiles.json`.
+- Form safety: no hidden or honeypot fields, embedded forms in their own tab, verification codes asked right away, and no payment (X Premium, Meta Verified) without your approval.
 - Inclusion and exclusion rules, with candidate pages per platform type.
 - Release and verification steps, written around the author's product (meettako) as the worked example.
 

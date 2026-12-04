@@ -14,8 +14,9 @@ Signup URLs and platform rules drift: open the URL and follow what the page show
 | B2B SaaS, developer or AI tool | X, LinkedIn company page, Bluesky, YouTube | GitHub organization, Crunchbase, F6S, G2, Capterra, StackShare, SaaSHub, AlternativeTo |
 | Company with several products | Company: X, LinkedIn company page, GitHub organization | Each product: its own socials only if it posts separately; its store pages always |
 
-A profile in the core set that is missing is work to do, not a final verdict. A profile
-outside the core set is created only when the user asks for it.
+A profile in the core set that is missing is work to do, not a final verdict. The right
+column is optional: record a row there only when the page already exists or the user
+asks for it, and offer the optional ones once in the approval message.
 
 ## Who owns the account: login versus public contact
 
@@ -71,26 +72,64 @@ rules change):
 Record these in `sameas-profiles.json` too, with status `pending` while in review, so the
 next run rechecks them instead of forgetting them.
 
-## Brand kit (fill every profile the same way)
+## Product facts: reuse `submission-manifest.json`
 
-Take each value from the site before asking the user:
+Profiles and directory listings ask for the same facts, so both skills read one file.
+Open the project's `submission-manifest.json` (format in `directory-submissions`, step 1).
+If it does not exist, create it in that exact format from the codebase and the site,
+asking the user only for missing facts. Then add one `sameas` block for what only
+profiles need; do not copy name, taglines, descriptions, logo or contact page into it.
 
-- **Handle:** one handle for every platform, checked for availability on each before the
-  first signup. If it is taken somewhere, ask the user for one fallback and use it everywhere.
-- **Display name:** the brand name exactly as in the site's JSON-LD `name`.
-- **Bio:** the site's meta description cut to the platform limit (Instagram and TikTok
-  80 to 150 characters). No emojis or hype words.
-- **Link:** the site's canonical URL.
-- **Avatar:** the site's square logo (512x512 or larger).
+```json
+{
+  "sameas": {
+    "handle": "doodlemoments",
+    "handle_fallback": null,
+    "bio_80c": "Short bio for Instagram and TikTok (<=80c)",
+    "bio_150c": "Bio for X, Threads, Bluesky, Pinterest (<=150c)",
+    "public_contact_email": "hello@doodlemoments.co",
+    "avatar_1024": "https://doodlemoments.co/brand/avatar-1024.png",
+    "cover_x_1500x500": "https://doodlemoments.co/brand/cover-x-1500x500.png",
+    "cover_youtube_2560x1440": "https://doodlemoments.co/brand/cover-youtube-2560x1440.png",
+    "cover_linkedin_1128x191": "https://doodlemoments.co/brand/cover-linkedin-1128x191.png",
+    "cover_facebook_1640x624": "https://doodlemoments.co/brand/cover-facebook-1640x624.png"
+  }
+}
+```
+
+- **Handle:** one handle everywhere, checked for availability on every platform before
+  the first signup. If it is taken somewhere, ask the user for one fallback and use it
+  everywhere.
+- **Display name:** `product.name`, exactly as the site's JSON-LD `name`.
+- **Bio:** from `copy.description_160c`, cut to each limit. No emojis or hype words.
+- **Link:** `product.url`.
 - **Login:** the founder's personal account, or a plus alias of their email on per-brand
-  platforms (see "Who owns the account").
-- **Public contact email:** the brand role address (`hello@` or `support@` on the
-  domain), never the personal address or a phone number.
+  platforms (see "Who owns the account"). Never stored in the manifest.
+- **Public contact email:** the brand role address, never the personal address or a phone number.
+
+## Assets: ready before the first signup
+
+Do not start a signup until every image the chosen set needs exists. A profile with a
+default avatar or an empty header looks abandoned, and coming back to fill it later is
+the step that gets skipped. Confirm the current sizes on each platform's help page.
+
+| Asset | Size | Used by |
+|---|---|---|
+| Square avatar (logo on a solid background, safe inside a circle crop) | 1024x1024 PNG | Every platform |
+| X header | 1500x500 | X |
+| YouTube banner (text inside the 1546x423 center safe area) | 2560x1440 | YouTube |
+| LinkedIn cover | 1128x191 | LinkedIn company page |
+| Facebook cover | 1640x624 | Facebook Page |
+| Bluesky banner | 3000x1000 | Bluesky |
+| Screenshots, OG image | as in `submission-manifest.json` | Pinterest first pins, YouTube channel trailer thumbnail, listings |
+
+Build covers from the site's own visuals (hero, screenshots, brand colors) and commit
+them under the site's public brand folder so the manifest URLs resolve.
 
 ## `sameas-profiles.json`
 
-Keep it beside the project's marketing or SEO files (or the web app root when there are
-none). Check it before every run and update it after every step.
+Keep it in the project root next to `submission-manifest.json`. Check it before every
+run and update it after every step.
 
 ```json
 {
@@ -101,18 +140,35 @@ none). Check it before every run and update it after every step.
       "platform": "Instagram",
       "tier": 1,
       "node": "Organization",
-      "status": "missing",
+      "status": "creating",
       "login": "founder account (shared)",
       "url": null,
       "checkedAt": "2026-12-04",
-      "next": "Create the account; switch to Professional; add the site link"
+      "next": "User enters the email code, then switch to Professional and add the site link",
+      "attempts": [
+        {
+          "at": "2026-12-04T11:02:00+07:00",
+          "step": "signup",
+          "result": "waiting_on_user",
+          "url": "https://www.instagram.com/accounts/emailsignup/",
+          "media": [],
+          "notes": "Handle doodlemoments available; account created, email code sent"
+        }
+      ]
     }
   ]
 }
 ```
 
 `login` says which account owns the profile (`founder account (shared)`, `plus alias
-+<handle>` or `brand role address`), never the address itself. `status` is one of `missing` (not created), `creating` (signup started, waiting on the
++<handle>` or `brand role address`), never the address itself. `status` is one of `unknown` (handle not checked conclusively yet), `missing` (not created), `creating` (signup started, waiting on the
 user for a code or approval), `pending` (created but in review or not public yet),
-`live` (passes every check in SKILL.md section 4, goes into code) and `skipped` (the
-user declined it, with the reason in `next`).
+`live` (passes every check in SKILL.md section 4, goes into code), `skipped` (the
+user declined it, with the reason in `next`) and `skipped_paid` (the next step needs a
+payment the user has not approved).
+
+`attempts` is append-only: one receipt per step tried (`signup`, `verify_email`,
+`fill_profile`, `business_mode`, `check_public`), with the time, result
+(`done`, `waiting_on_user`, `failed`, `skipped_paid`), the page URL, the images attached
+in `media` and a one-line note. A rerun reads it first, skips every step already `done`
+and resumes at the first one that is not.

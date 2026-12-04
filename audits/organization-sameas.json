@@ -2,14 +2,14 @@
   "skill": "organization-sameas",
   "auditedAt": "2026-12-04",
   "auditor": "ak:skill-creator audit",
-  "skillMdSha256": "f743c37f10411b0835bd306c4ad5f663ee7779ac0a2a4840870faf7e53f0f78b",
+  "skillMdSha256": "fbbba477b5fbfd4686080cf4ef81c25ca80e44d4d89bfb0ece58598c67503094",
   "result": "pass",
   "checks": [
     {
       "id": "structure",
       "name": "Structure and frontmatter",
       "result": "pass",
-      "detail": "quick_validate.py: valid. skill_standard_report.py: 0 errors, 0 warnings. SKILL.md, README.md and two references (candidate-pages.md, sameas-profiles.md). No symlinks."
+      "detail": "quick_validate.py: valid. skill_standard_report.py: 0 errors, 0 warnings. package_skill.py: ZIP of SKILL.md, README.md and two references (candidate-pages.md, sameas-profiles.md). No symlinks. metadata.version 1.1.0."
     },
     {
       "id": "prompt-lint",
@@ -47,5 +47,10 @@
       "result": "pass",
       "detail": "None required. Mentions the author's deploy helpers (/ak-deploy, Dokploy) as the meettako example and adjacent skills for out-of-scope work."
     }
-  ]
+  ],
+  "consumerEvaluation": {
+    "date": "2026-12-04",
+    "method": "Fresh read-only consumer dry run on a consumer app with no brand profiles; compared with the 1.0 run on the same site, which stopped at 'no profiles yet'.",
+    "result": "Candidate built the core profile table, drafted sameas-profiles.json and the manifest sameas block, and stopped at one approval message with logins, images and DNS listed. Seven unclear points it found (handle checks behind login walls, alias email source, store-page node, optional rows, DNS and asset shipping, file location, renamed store slugs) were fixed in the same version."
+  }
 }
