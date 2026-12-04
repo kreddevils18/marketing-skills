@@ -58,13 +58,17 @@ anything.
 A `missing` profile in the core set is created in this run, not left as "not yet".
 
 1. **Ask once for the batch.** Creating accounts needs the user's explicit yes: list the
-   platforms, the handle and the brand kit values (name, bio, link, avatar, email) from
-   the reference, and create only the ones they approve. A declined one becomes
+   platforms, the handle, the login each one uses and the brand kit values (name, bio,
+   link, avatar, public contact email) from the reference, and create only the ones they
+   approve. A declined one becomes
    `skipped` with their reason.
 2. **Drive the signup.** Web signups run in the user's real browser through Claude in
    Chrome (computer use only reads browser windows); a platform that signs up only in a
    desktop app runs through computer use. Check handle availability on every platform
-   before the first signup.
+   before the first signup. Own every profile from the founder's personal login, so the
+   next product reuses it: on shared platforms create the brand page under the founder's
+   account; on per-brand platforms sign up with a plus alias of the founder's email. The
+   personal email is a login only; public contact fields get the brand role address.
 3. **Leave secrets to the user.** The user types every password, verification code,
    phone number and CAPTCHA, or approves it in their password manager. Set the status to
    `creating`, tell them what the page is waiting for, and continue when they say it is

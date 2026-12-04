@@ -2,7 +2,7 @@
   "skill": "organization-sameas",
   "auditedAt": "2026-12-04",
   "auditor": "ak:skill-creator audit",
-  "skillMdSha256": "3e3fb60ef87df564733623edcc68ba99914cd348308b7065b4246dfdb66fb66b",
+  "skillMdSha256": "f743c37f10411b0835bd306c4ad5f663ee7779ac0a2a4840870faf7e53f0f78b",
   "result": "pass",
   "checks": [
     {
@@ -27,7 +27,7 @@
       "id": "secrets",
       "name": "Secrets and private data",
       "result": "pass",
-      "detail": "No tokens, keys, emails, account IDs or private paths. Names the author's product (meettako), a source file path in it and a dated snapshot of which platforms its public sameAs lists or is waiting on."
+      "detail": "No tokens, keys, emails, account IDs or private paths. Names the author's product (meettako), a source file path in it and a dated snapshot of which platforms its public sameAs lists or is waiting on. Account logins are recorded only as a kind (founder account, plus alias, role address), never as an address."
     },
     {
       "id": "network",
