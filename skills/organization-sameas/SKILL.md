@@ -141,7 +141,7 @@ line of reason; detailed candidate lists are in `references/candidate-pages.md`.
 Edit the single source list in code (meettako: `apps/web/src/lib/official-profiles.ts`)
 and run the project's JSON-LD test. Then follow the project's own release flow; for
 meettako that is story PR to `develop`, release PR `develop` to `master`, deploy `master`
-via `/ak-deploy` or the Dokploy helper.
+via the Dokploy helper.
 
 - Merge a PR only after its CI checks finish green, in a separate step from opening it.
   Merging while checks were pending happened once; never repeat it.
