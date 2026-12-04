@@ -3,7 +3,7 @@ name: organization-sameas
 description: "Decide which official profiles belong in a site's schema.org sameAs, create the missing brand profiles from a defined set with browser or computer use, update the list in code, ship it through the project's release flow and prove it live on production with a real Schema Markup Validator screenshot. Use when asked which pages to add to sameAs, to add new profiles or listings to sameAs, to set up the brand profiles sameAs needs, or to show that sameAs is live. Not for submitting to directories (directory-submissions) or a full SEO audit."
 when_to_use: "The user asks whether a page should go into sameAs, asks to add profiles or listings to Organization or app schema sameAs, asks to create the brand's social profiles for entity identity, or wants proof that sameAs is live."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Organization sameAs
@@ -51,8 +51,10 @@ brand's `Organization.sameAs`.
 
 Open `references/sameas-profiles.md`, pick the core set for the product type, and write
 or update `sameas-profiles.json` in the project with one entry per profile (read its
-`attempts` first, so a rerun skips steps already done). Keep it in the project root next
-to `submission-manifest.json`. Each entry starts from: live pages
+`attempts` first, so a rerun skips steps already done). Both state files are working
+notes, not code: keep them in a folder git ignores (`plans/marketing/` when `plans/` is
+ignored; otherwise ask) and never commit them. If `submission-manifest.json` already
+sits in the project root from `directory-submissions`, read it there. Each entry starts from: live pages
 found in code, on the site's footer and by searching the brand handle, and `missing`
 for the rest. Check handles in the browser while logged out: `curl` gets a login wall
 from Instagram, TikTok, Threads and X, so its answer there proves nothing. Mark a handle
@@ -102,6 +104,13 @@ Form rules for every signup and profile page:
   this empty").
 - If a form is embedded (Typeform, Tally, Fillout, an iframe), open its own URL in a new
   top-level tab so inputs and uploads work.
+- Upload images yourself, not through the user. When a page has no file input and its
+  "Upload" button opens the system picker (Bluesky), first patch the page so the
+  picker's `<input type="file">` is kept instead of clicked
+  (`HTMLInputElement.prototype.click` and `EventTarget.prototype.dispatchEvent`),
+  press the button, then upload to that input.
+- Check images on the public profile, not the editor preview: a platform's default
+  avatar (Bluesky's "@" circle) is not the brand avatar.
 - Spend nothing. Paid verification or upgrades (X Premium, Meta Verified, LinkedIn
   Premium Page) are never needed for `sameAs`: decline them. If a step cannot continue
   without paying, record `skipped_paid` and move to the next platform; pay only when

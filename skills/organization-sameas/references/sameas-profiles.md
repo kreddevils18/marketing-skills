@@ -128,8 +128,10 @@ them under the site's public brand folder so the manifest URLs resolve.
 
 ## `sameas-profiles.json`
 
-Keep it in the project root next to `submission-manifest.json`. Check it before every
-run and update it after every step.
+Keep it in a folder git ignores (`plans/marketing/` when `plans/` is ignored), next to
+`submission-manifest.json`: the site never reads either file, and the attempt log would
+otherwise add commit noise to product PRs and publish how the accounts were set up.
+Check it before every run and update it after every step.
 
 ```json
 {
