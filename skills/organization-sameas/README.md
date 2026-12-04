@@ -1,6 +1,6 @@
 # organization-sameas
 
-Keeps a site's schema.org `sameAs` limited to profiles that belong to the same entity: a yes or no for each candidate page with the reason, the change shipped through your release flow, and proof that it is live.
+Gives a site's entity a defined set of official profiles and keeps its schema.org `sameAs` limited to the ones that belong to it: missing brand profiles are created with you in your browser, each candidate page gets a yes or no with the reason, the change ships through your release flow, and you get proof that it is live.
 
 ## Install
 
@@ -29,16 +29,18 @@ The skill loads when you ask which pages belong in `sameAs`, to add profiles or 
 | --- | --- |
 | "Should any of these pages go into sameAs?" | Identifies which entity each page is about, opens each URL and gives a verdict with one line of reason |
 | "Add G2 and Capterra to sameAs and release" | Edits the single source list, runs the JSON-LD test, follows your release flow and counts the links on production |
+| "Add sameAs for entity identity" (brand has few profiles) | Builds `sameas-profiles.json` from the core set for the product type, asks once which missing profiles to create, drives each signup in your Chrome while you type passwords and codes, fills the profile and checks it from outside |
 | "Show me that sameAs is live" | Captures a real Schema Markup Validator screenshot of the live URL |
 
 ## What it covers
 
-- Single-product brands versus companies with several products.
+- Single-product brands versus companies with several products, and founder accounts on a `founder` node.
+- A core profile set per product type (consumer app, B2B SaaS, multi-product company) with signup URLs, link-back rules and a brand kit, tracked in `sameas-profiles.json`.
 - Inclusion and exclusion rules, with candidate pages per platform type.
 - Release and verification steps, written around the author's product (meettako) as the worked example.
 
-Not covered: submitting to directories, a full SEO audit, moving domains.
+Not covered: submitting to directories and review sites, a full SEO audit, moving domains.
 
 ## Security audit
 
-Passed 7 of 7 checks on 2026-12-04 (`ak:skill-creator` audit): no scripts or secrets. It checks live pages, runs a read-only `curl` of your site and can ship code when you ask; production deploys need your go-ahead. See [`audits/organization-sameas.json`](../../audits/organization-sameas.json).
+Passed 7 of 7 checks on 2026-12-04 (`ak:skill-creator` audit): no scripts or secrets. It checks live pages, runs a read-only `curl` of your site and can ship code when you ask; production deploys need your go-ahead. Creating accounts needs your yes per batch, and you type every password and verification code. See [`audits/organization-sameas.json`](../../audits/organization-sameas.json).

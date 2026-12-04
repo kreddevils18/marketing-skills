@@ -1,22 +1,25 @@
 ---
 name: organization-sameas
-description: "Decide which official profiles belong in a site's schema.org sameAs, update the list in code, ship it through the project's release flow and prove it live on production with a real Schema Markup Validator screenshot. Use when asked which pages to add to sameAs, to add new profiles or listings to sameAs, or to show that sameAs is live. Not for submitting to directories (directory-submissions) or a full SEO audit."
-when_to_use: "The user asks whether a page should go into sameAs, asks to add profiles or listings to Organization or app schema sameAs, or wants proof that sameAs is live."
+description: "Decide which official profiles belong in a site's schema.org sameAs, create the missing brand profiles from a defined set with browser or computer use, update the list in code, ship it through the project's release flow and prove it live on production with a real Schema Markup Validator screenshot. Use when asked which pages to add to sameAs, to add new profiles or listings to sameAs, to set up the brand profiles sameAs needs, or to show that sameAs is live. Not for submitting to directories (directory-submissions) or a full SEO audit."
+when_to_use: "The user asks whether a page should go into sameAs, asks to add profiles or listings to Organization or app schema sameAs, asks to create the brand's social profiles for entity identity, or wants proof that sameAs is live."
 ---
 
 # Organization sameAs
 
-Keeps a site's `sameAs` limited to profiles that Google can safely join into one entity,
-and gets each change onto production with evidence. The reader is the founder: they
-want a short yes or no per candidate page with the reason, then a live link count and a
-screenshot they can post.
+Gives a site's entity a full, defined set of official profiles, keeps `sameAs` limited to
+the ones Google can safely join into one entity, and gets each change onto production
+with evidence. A profile the set expects but the brand does not have yet is created, not
+reported as missing. The reader is the founder: they want a short yes or no per page
+with the reason, the profiles created for them, then a live link count and a screenshot
+they can post.
 
 ## When to use
 
 - "Có trang nào cần đưa vào sameAs không?", "add G2 and Capterra to sameAs", "add and release".
+- "Add sameAs for entity identity" on a site whose brand has few or no profiles yet.
 - A listing or profile just went live and the user wants it linked to the entity.
 - The user needs a screenshot proving sameAs is on the website.
-- Not for: creating accounts or submitting listings (`directory-submissions`), JSON-LD for
+- Not for: submitting listings to directories and review sites (`directory-submissions`), JSON-LD for
   other schema types or a full SEO audit (`seo-audit`), moving domains (`domain-migration`).
 
 ## 1. Identify the entity first
@@ -36,7 +39,47 @@ merge tells Google that different things are one.
 Read the site's JSON-LD source and the current list before proposing changes. If the
 code does not show which entity a page is about, ask the user.
 
-## 2. Judge each candidate page
+A founder's or employee's personal account (their own X, LinkedIn or GitHub) is about a
+person: put it on a `founder` `Person` node with its own `sameAs`, never in the
+brand's `Organization.sameAs`.
+
+## 2. Build the profile set
+
+Open `references/sameas-profiles.md`, pick the core set for the product type, and write
+or update `sameas-profiles.json` in the project with one entry per profile: live pages
+found in code, on the site's footer and by searching the brand handle, and `missing`
+for the rest. Recheck every `pending` and `creating` entry from the last run.
+
+Show the user the set as a table (platform, status, URL or next step) before creating
+anything.
+
+## 3. Create the missing profiles
+
+A `missing` profile in the core set is created in this run, not left as "not yet".
+
+1. **Ask once for the batch.** Creating accounts needs the user's explicit yes: list the
+   platforms, the handle and the brand kit values (name, bio, link, avatar, email) from
+   the reference, and create only the ones they approve. A declined one becomes
+   `skipped` with their reason.
+2. **Drive the signup.** Web signups run in the user's real browser through Claude in
+   Chrome (computer use only reads browser windows); a platform that signs up only in a
+   desktop app runs through computer use. Check handle availability on every platform
+   before the first signup.
+3. **Leave secrets to the user.** The user types every password, verification code,
+   phone number and CAPTCHA, or approves it in their password manager. Set the status to
+   `creating`, tell them what the page is waiting for, and continue when they say it is
+   done. Never type a password, and never accept terms or cookie banners beyond the
+   minimum without asking.
+4. **Fill the profile** with the brand kit: display name, bio, website link, avatar,
+   and the platform's business or professional mode when the link needs it.
+5. **Check it from outside**: open the profile URL logged out (or `curl` it) and confirm
+   it is public, under the brand name and shows the site link. Then set it `live`, or
+   `pending` with the reason (in review, link unlocks later) and the date to recheck.
+
+Listings on review sites and directories are submitted by `directory-submissions`;
+track them here as `pending` until they pass section 4.
+
+## 4. Judge each candidate page
 
 A page goes in only when all hold, checked by opening the live URL now:
 
@@ -50,7 +93,7 @@ similar), pages that list many products, a project inside someone's personal pro
 (e.g. Trustpilot before the business page exists). Give the user each verdict with one
 line of reason; detailed candidate lists are in `references/candidate-pages.md`.
 
-## 3. Ship the change
+## 5. Ship the change
 
 Edit the single source list in code (meettako: `apps/web/src/lib/official-profiles.ts`)
 and run the project's JSON-LD test. Then follow the project's own release flow; for
@@ -62,7 +105,7 @@ via `/ak-deploy` or the Dokploy helper.
 - Do not create a git tag or GitHub Release unless the user announced a version.
 - Deploying to production needs the user's go-ahead ("merge and deploy", "add and release").
 
-## 4. Verify and prove
+## 6. Verify and prove
 
 ```bash
 curl -s https://<domain> | grep -o '"sameAs":\[[^]]*\]'
@@ -76,6 +119,10 @@ an `@id` reference; that is expected, not an error.
 
 ## Done when
 
+- Every profile in the core set is `live` and in the shipped list, or has a status with
+  a concrete next step and date (`creating` waiting on the user, `pending` in review,
+  `skipped` with the user's reason). "Not created yet" alone is not a result.
+- `sameas-profiles.json` matches what was found and created.
 - Every candidate has a verdict with its reason, and excluded pages say what would make
   them eligible (e.g. "after SaaSHub approval").
 - Production HTML contains exactly the intended links, shown by the `curl` output.
@@ -84,5 +131,8 @@ an `@id` reference; that is expected, not an error.
 
 ## Resources
 
+- `references/sameas-profiles.md`: open at section 2. The core profile set per product
+  type, signup URLs, what each platform needs first, how it links back, the brand kit and
+  the `sameas-profiles.json` format.
 - `references/candidate-pages.md`: open when listing which pages a product could add,
   per platform type, with the B2B and B2C candidate sets and the common exclusions.

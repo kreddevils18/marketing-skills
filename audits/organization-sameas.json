@@ -2,20 +2,20 @@
   "skill": "organization-sameas",
   "auditedAt": "2026-12-04",
   "auditor": "ak:skill-creator audit",
-  "skillMdSha256": "aec5379491c68b228be876433cd84dfff66d82ce3cb20d9d8caabdd9a672fb79",
+  "skillMdSha256": "3e3fb60ef87df564733623edcc68ba99914cd348308b7065b4246dfdb66fb66b",
   "result": "pass",
   "checks": [
     {
       "id": "structure",
       "name": "Structure and frontmatter",
       "result": "pass",
-      "detail": "quick_validate.py: valid name, description and layout. skill_standard_report.py: 0 errors, 0 warnings. package_skill.py: ZIP of SKILL.md, README.md and one reference; the extracted copy validates. No symlinks."
+      "detail": "quick_validate.py: valid. skill_standard_report.py: 0 errors, 0 warnings. SKILL.md, README.md and two references (candidate-pages.md, sameas-profiles.md). No symlinks."
     },
     {
       "id": "prompt-lint",
       "name": "Prompt lint and routing",
       "result": "pass",
-      "detail": "lint_cruft.py --routing: 0 high, 0 medium, 0 low findings across 3 files."
+      "detail": "lint_cruft.py --routing: 0 high, 0 medium, 0 low findings across 4 files."
     },
     {
       "id": "executable-code",
@@ -33,13 +33,13 @@
       "id": "network",
       "name": "Network and data exfiltration",
       "result": "pass",
-      "detail": "Sends no data anywhere. Opens candidate pages and the public Schema Markup Validator for the user's live URL."
+      "detail": "Sends no data anywhere by itself. Opens candidate pages and the public Schema Markup Validator; when the user approves, drives signups on social platforms in the user's own browser with the brand's public details (name, bio, site link, logo, role email)."
     },
     {
       "id": "instruction-safety",
       "name": "Instruction safety",
       "result": "pass",
-      "detail": "No instruction overrides or hidden characters. Production deploys need the user's go-ahead, merges wait for green CI, and mock screenshots are forbidden."
+      "detail": "No instruction overrides or hidden characters. Account creation needs the user's explicit yes per batch; the user types every password, code, phone number and CAPTCHA; production deploys need the user's go-ahead, merges wait for green CI, and mock screenshots are forbidden."
     },
     {
       "id": "dependencies",
