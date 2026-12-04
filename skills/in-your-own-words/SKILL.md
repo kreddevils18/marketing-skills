@@ -1,6 +1,6 @@
 ---
 name: in-your-own-words
-description: "Restate in your own words what you think the user's goals are and what problem they're trying to solve. Use for /in-your-own-words. Not for simplifying the assistant's own last message (ak-bro) or a full requirements interview (ak-advise)."
+description: "Restate in your own words what you think the user's goals are and what problem they're trying to solve. Use for /in-your-own-words."
 metadata:
   version: "1.1.0"
   source: "https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md"
@@ -17,8 +17,6 @@ better than a complete one.
 
 - The user types `/in-your-own-words`, usually mid-conversation, to check
   that you understood the task before you go further.
-- Not for: rewriting your own last answer in plainer words (`ak-bro`), or
-  locking requirements through a question-by-question interview (`ak-advise`).
 
 ## How to work
 
