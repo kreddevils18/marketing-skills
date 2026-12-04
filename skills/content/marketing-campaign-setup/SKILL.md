@@ -63,9 +63,12 @@ brief in the language the user talks to you in.
    and the offer (would they take it?), then record the main objections and a
    decision: keep, revise or drop. Label it as simulated feedback; it is a
    hypothesis to check, not data.
-7. **Fill Tailor, Amplify and Evolve** with the formats and hooks to test, the
-   channels, cadence and dates, and the metrics and check-in rhythm. Leave
-   "Lessons" empty until the campaign ends.
+7. **Fill Tailor, Amplify and Evolve.** Tailor: the groups within the slice,
+   the message for each, the signals to act on (replies, bookmarks, DMs,
+   signups) and the formats and hooks to test. Amplify: channel, dates,
+   cadence, repurposing and other places to be found, including AI answers.
+   Evolve: a hypothesis, the experiments, metrics and check-in rhythm. Leave
+   "Lessons" empty until the first check-in.
 
 ## Constraints that matter
 

@@ -2,8 +2,9 @@
 
 Save as `marketing/campaigns/<utm>.md`. Each section opens with an italic
 question, following HubSpot's brand context example, and the four stage sections
-follow Loop Marketing: Express (concept), Tailor (format), Amplify (channels and
-schedule), Evolve (measure and learn).
+follow Loop Marketing: Express (what we say that others do not), Tailor
+(personalize for each group), Amplify (be found, including in AI answers),
+Evolve (predict, test and learn).
 
 ```markdown
 ---
@@ -39,42 +40,50 @@ _What is the idea, and what is it for?_
 - **Message:** [one idea, built on one belief from the profile]
 - **Offer:** [what they get, and the action that gets it]
 
-## Express: concept test
+## Express: concept
 
-_Does the concept hold up in front of the audience?_
+_What do we say that others do not?_
 
+- **Belief:** [one belief from the profile the message rests on]
+- **Proof:** [real numbers or products that back it]
 - **Simulated audience:** [2 or 3 personas from the profile]
 - **Main objections:** [ ]
 - **Decision:** keep | revise | drop, because [ ]
 
-## Tailor: format
+## Tailor: personalize
 
-_In what form do we talk to this slice?_
+_How does each group need to hear the message?_
 
-- **Formats:** [from the profile's format list]
-- **Hooks to test:** [2 or 3 hook styles]
+- **Groups:** [2 or 3 groups within the audience slice, and where each is stuck]
+- **Message per group:** [the same idea, with an example or angle for each]
+- **Signals and responses:** [who replies, bookmarks, DMs or signs up, and what we do next for them]
+- **Formats and hooks to test:** [from the profile's format list, 2 or 3 hooks]
 - **Call to action:** [the one action that moves the target]
 
-## Amplify: channels and schedule
+## Amplify: distribution
 
-_Where, when and how often?_
+_Where does it need to show up to be found, including in AI answers?_
 
-- **Channels:** [main channel; others only if the user chose them]
+- **Main channel:** [main channel; others only if the user chose them]
 - **Dates:** [start] to [end or "open"]
 - **Cadence:** [e.g. one post a day, one thread a week]
+- **Repurposing:** [e.g. post to thread to newsletter or blog]
+- **Other places:** [communities, replies under larger accounts, collaborations, pages AI answers cite]
 - **Links:** every link carries `utm_campaign=[utm]`
 
-## Evolve: measure and learn
+## Evolve: test and learn
 
-_Is it working, and what changes next time?_
+_What do we predict, what do we test, and what did we learn?_
 
+- **Hypothesis before launch:** [which hook or offer will win, and why]
+- **Experiments:** [A/B hooks, offers or posting times; one change at a time]
 - **Metrics:** [primary metric for the goal, plus 2 or 3 supporting ones]
 - **Check-in:** [e.g. every 2 weeks]
 
 | Date | Metric values (source) | What we learned | Change |
 |---|---|---|---|
 
-- **Lessons for the next campaign:** [fill at the end]
+- **Lessons:** [after each check-in; update the profile and the next brief]
 ```
 
 ## Business goal, goal, target, message and offer

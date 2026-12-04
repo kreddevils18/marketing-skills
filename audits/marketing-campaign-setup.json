@@ -2,7 +2,7 @@
   "skill": "marketing-campaign-setup",
   "auditedAt": "2026-11-15",
   "auditor": "ak:skill-creator audit",
-  "skillMdSha256": "612f367af41a04a31a4762a8ed48a5e95bafd736ca0510ad97bce3d0859cf848",
+  "skillMdSha256": "2c5c37ccc617c528c502282c99a9ad77c53cc6e205531f85395da780e23b445d",
   "result": "pass",
   "checks": [
     {

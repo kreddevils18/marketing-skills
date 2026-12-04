@@ -6,8 +6,9 @@ description: Coach a brand through HubSpot's Loop Marketing (Express, Tailor, Am
 # Loop Marketing Coach
 
 Keep a solo founder or small team moving around the loop instead of posting at
-random: Express sets taste, Tailor shapes the message for one audience slice,
-Amplify gets it seen, Evolve measures and feeds the next round. The coach reads
+random: Express sets taste and what to say, Tailor adapts the message to each
+group and its signals, Amplify gets it found (AI answers included), Evolve
+predicts, tests and feeds the next round. The coach reads
 the user's marketing files, gives a direct answer with evidence, and names one
 next step. Good coaching sounds like a sharp peer, not a framework lecture.
 

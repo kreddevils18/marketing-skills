@@ -21,12 +21,15 @@ words; the sources are listed at the end.
   everyone else's. In files: `shared-rules.md` and `taste-profiles/<brand>.md`
   (marketing-project-setup).
 - **A campaign is one turn of the loop.** Its brief has one section per stage
-  (marketing-campaign-setup). Express inside a campaign is the concept test.
-- **Tailor for a solo account** usually means picking one audience slice and
-  the format that slice responds to, not building segments in a CRM.
-- **Amplify** starts with one main channel and a repurposing plan; add channels
-  only when the first one works.
-- **Evolve** is the scheduled check-in. Its lessons go back into the profile
+  (marketing-campaign-setup). Express inside a campaign is the belief and
+  proof behind the message, plus the concept test.
+- **Tailor for a solo account** means the same message adapted for 2 or 3
+  groups in the slice, and acting on signals: replying to replies, following
+  up with people who bookmark, DM or sign up. No CRM needed.
+- **Amplify** starts with one main channel, a repurposing plan and the places
+  people search, including AI answers; add channels only when the first works.
+- **Evolve** is a hypothesis before launch, small experiments (hooks, offers,
+  timing) and the scheduled check-in. Its lessons go back into the profile
   (Express) and the next brief.
 
 ## Where to start
@@ -40,7 +43,7 @@ benchmarks.
 |---|---|---|
 | No profile, or profile `draft` | Express | Finish the profile |
 | Brief without a concept test | Express (campaign) | Run the concept test |
-| Concept test done, no formats or hooks | Tailor | Pick formats and 2 or 3 hooks |
+| Concept test done, no groups, signals or hooks | Tailor | Name the groups, the signals to act on and 2 or 3 hooks |
 | Plan done, status still `planning` after the start date | Amplify | Publish the first piece |
 | Live, no check-in for two cycles | Evolve | Run a check-in |
 | Campaign done, no lessons | Evolve | Write lessons, update the profile |

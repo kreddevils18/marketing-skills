@@ -17,7 +17,7 @@ quote the rule that a failing line breaks and give a rewrite.
 - [ ] Carries the brief's one message; no second idea competing with it.
 - [ ] Points to the brief's offer when the post asks for an action.
 - [ ] Speaks to the brief's audience slice and one of its pains.
-- [ ] Uses a format and hook style planned in Tailor, or says why not.
+- [ ] Written for one of the groups in Tailor, with a planned format and hook, or says why not.
 - [ ] Call to action moves the campaign's target metric.
 - [ ] Every link carries the campaign UTM.
 
